@@ -1,0 +1,179 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  body {
+    background: linear-gradient(180deg, #061027 0%, #0b1a3b 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    justify-content: flex-start;
+    overflow-x: hidden;
+  }
+  
+  /* Cabeçalho */
+  header {
+    text-align: center;
+    margin-top: 60px;
+    opacity: 0;
+    animation: fadeDown 1s ease forwards;
+  }
+  
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  
+  .underline {
+    width: 130px;
+    height: 3px;
+    background-color: #ff3b3b;
+    margin: 10px auto 50px;
+    border-radius: 10px;
+  }
+  
+  /* Container dos cards */
+  .cards-container {
+    display: flex;
+    gap: 35px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px;
+    animation: fadeUp 1.5s ease forwards;
+    opacity: 0;
+  }
+  
+  /* Card base */
+  .card {
+    width: 250px;
+    height: 380px;
+    background-color: #111a3d;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+    transition: all 0.5s ease;
+  }
+
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  /* Efeito de iluminação */
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 60, 60, 0.2), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  
+  /* Zoom e brilho */
+  .card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 40px rgba(255, 60, 60, 0.4);
+  }
+  
+  .card:hover::before {
+    opacity: 1;
+  }
+  
+  /* Informações da personagem */
+  .card-info {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(10, 15, 40, 0.9);
+    padding: 20px;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.4s ease;
+  }
+  
+  .card:hover .card-info {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Títulos e texto dentro do card */
+  .card-info h2 {
+    font-size: 18px;
+    color: #ff3b3b;
+    margin-bottom: 6px;
+  }
+  
+  .card-info p {
+    font-size: 14px;
+    color: #ddd;
+    line-height: 1.4;
+  }
+  
+  /* Imagens — troque pelos seus arquivos */
+  .card:nth-child(1) {
+    background-image: url('image.png');
+  }
+  
+  .card:nth-child(2) {
+    background-image: url('coloque-aqui-sua-imagem2.jpg');
+  }
+  
+  .card:nth-child(3) {
+    background-image: url('coloque-aqui-sua-imagem3.jpg');
+  }
+  
+  /* Animações de entrada */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  /* Rodapé */
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+    background-color: #0b1330;
+    margin-top: 60px;
+    border-top: 2px solid #ff3b3b;
+    box-shadow: 0 -4px 20px rgba(255, 60, 60, 0.2);
+  }
+  
+  footer p {
+    font-size: 14px;
+    color: #ddd;
+    letter-spacing: 1px;
+  }
+  
+  footer span {
+    color: #ff3b3b;
+    font-weight: 600;
+  }
